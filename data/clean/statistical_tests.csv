@@ -1,0 +1,9 @@
+Question,Test,Statistic,p-value,Significant?,Plain English
+Do AI hours relate to time saved?,Spearman correlation,0.827,4.5e-69,Yes,"Strong positive link: more use, more time saved"
+Do AI hours relate to productivity?,Spearman correlation,0.809,5.3e-63,Yes,"Strong positive link: more use, higher productivity"
+Do students save more time than professionals?,Mann-Whitney U,10004.0,0.57,No,No real difference between the groups
+Is productivity different for students vs professionals?,Mann-Whitney U,8964.5,0.54,No,No real difference between the groups
+Do paid users save more time than free users?,Mann-Whitney U,8482.5,0.63,No,No: paying does not mean more time saved
+Does satisfaction differ by AI tool?,Kruskal-Wallis,5.695,0.58,No,No: tool choice barely changes satisfaction
+Does recommending depend on user type?,Chi-square,3.289,0.19,No,No: students and professionals recommend at similar rates
+Does recommending depend on usage level?,Chi-square,30.961,2.6e-05,Yes,Yes: heavier users are much more likely to recommend
