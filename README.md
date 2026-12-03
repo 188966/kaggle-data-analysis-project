@@ -21,7 +21,7 @@
 | `DATA_DICTIONARY.md` | Every column: type, meaning, example, missing count, cleaning notes |
 | `visuals/` | Exported charts and dashboard screenshot |
 | `slides/` | Final briefing |
-| `TABLEAU_GUIDE.md` | How the dashboard was built |
+
 
 ## Cleaning summary
 1. Removed 12 exact duplicate responses (300 → 288).
@@ -49,7 +49,7 @@
 **Limitations:** the data is self-reported (people may overestimate time saved), it is a one-time survey (correlation, not cause), and some groups are small (e.g. DeepSeek n = 9).
 
 ## Dashboard
-Tableau Public: [PASTE LINK HERE]
+Tableau Public: LINK* when finished
 
 ## How to reproduce
 ```bash
