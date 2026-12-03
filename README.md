@@ -4,7 +4,7 @@
 **Does heavier daily AI use actually lead to more time saved and higher productivity, and does that differ between students and professionals?**
 
 ## Data
-- **Source:** "AI Usage and Impact on Students and Professionals" survey dataset, Kaggle: [PASTE KAGGLE LINK HERE]
+- **Source:** "AI Usage and Impact on Students and Professionals" survey dataset, Kaggle: https://www.kaggle.com/datasets/eishatuzzuhra/ai-usage-and-impact-on-students-and-professionals?resource=download 
 - **Downloaded:** December 2026
 - **Raw size:** 300 rows × 19 columns. After cleaning: 288 rows × 25 columns.
 - **One row =** one survey respondent (a student or a working professional) from 12 countries.
