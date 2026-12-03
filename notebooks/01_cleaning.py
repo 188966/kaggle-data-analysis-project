@@ -1,13 +1,13 @@
-# %% [markdown]
+
 # # 01 – Data Cleaning
-# **Project:** AI Usage and Impact on Students and Professionals
-#
-# **Question:** Does heavier daily AI use actually lead to more time saved and higher productivity, and does that differ between students and professionals?
+#Project: AI Usage and Impact on Students and Professionals
+
+# Question: Does heavier daily AI use actually lead to more time saved and higher productivity, and does that differ between students and professionals?
 #
 # This notebook takes the raw Kaggle CSV in `data/raw/` and produces `data/clean/ai_usage_clean.csv`.
 # The raw file is never modified. Every step below can be re-run top to bottom to reproduce the clean file.
 
-# %%
+
 import pandas as pd
 import numpy as np
 
@@ -21,11 +21,11 @@ log = []  # running cleaning log
 print(df.shape)
 df.head()
 
-# %% [markdown]
+
 # ## Step 1 – Inspect
 # Look at missing values and a few columns that should be numbers but are stored as text.
 
-# %%
+
 print("Missing values per column:")
 print(df.isna().sum())
 print("\nExamples of messy values:")
@@ -33,30 +33,26 @@ for col in ["Age", "Monthly_Income", "AI_Usage_Hours_Per_Day", "Monthly_AI_Cost"
     odd = df[col].dropna()[~df[col].dropna().str.fullmatch(r"\d+(\.\d+)?")]
     print(f"{col}: {odd.unique()[:6].tolist()}")
 
-# %% [markdown]
+
 # ## Step 2 – Remove exact duplicate rows
 # Some survey responses appear twice (same User_ID and identical answers). Keep the first copy.
 
-# %%
+
 before = len(df)
 df = df.drop_duplicates()
 log.append(f"Removed {before - len(df)} exact duplicate rows ({before} -> {len(df)})")
 print(log[-1])
 print("Remaining duplicate User_IDs:", df["User_ID"].duplicated().sum())
 
-# %% [markdown]
 # ## Step 3 – Trim whitespace in every text column
 
-# %%
 for c in df.columns:
     df[c] = df[c].str.strip()
 log.append("Trimmed leading/trailing spaces in all columns")
 
-# %% [markdown]
 # ## Step 4 – Convert number columns stored as text
 # Strip units and symbols (`yrs`, `hrs`, `$`, `,`) and convert to numbers.
 
-# %%
 num_cols = ["Age", "Monthly_Income", "AI_Usage_Hours_Per_Day", "Monthly_AI_Cost",
             "Productivity_Score", "Accuracy_Rating", "Satisfaction_Score",
             "Time_Saved_Hours_Per_Week", "Work_or_Study_Hours_Per_Day"]
@@ -66,11 +62,10 @@ for c in num_cols:
 log.append("Removed units/symbols ('yrs', 'hrs', '$', ',') and converted 9 columns to numbers")
 df[num_cols].describe().round(2).T
 
-# %% [markdown]
+
 # ## Step 5 – Standardize category labels
 # The same answer is written several ways (`Male / male / M / MALE`, `ChatGPT / Chat GPT / chatgpt`, `U.K. / United Kingdom`).
 
-# %%
 gender_map = {"male": "Male", "m": "Male", "female": "Female", "f": "Female",
               "other": "Other", "non-binary": "Non-binary"}
 df["Gender"] = df["Gender"].str.lower().map(gender_map)
@@ -95,17 +90,17 @@ for c in ["Gender", "Country", "AI_Tool", "Education_Level"]:
     print(c, df[c].value_counts(dropna=False).to_dict(), "\n")
 log.append("Standardized labels: Gender (11 -> 4 values), Country (20 -> 12), AI_Tool (16 -> 9), Education_Level (16 -> 6)")
 
-# %% [markdown]
+
 # ## Step 6 – Handle impossible values (outliers)
 # Rules (each is a value that cannot be true, not just an unusual one):
 # - **Age 97** – far outside every other respondent (max otherwise 64): set to missing
 # - **Monthly_Income 250,000** – 24x the next-highest value, almost certainly a typo: set to missing
 # - **AI_Usage_Hours_Per_Day 23** – nearly the whole day, more than any work/study day: set to missing
 # - **Work_or_Study_Hours_Per_Day 20** – implausible daily workload (next highest 12.4): set to missing
-#
+
 # These values are set to missing rather than deleting the whole row, so the rest of each response is kept.
 
-# %%
+
 rules = {"Age": 90, "Monthly_Income": 100000, "AI_Usage_Hours_Per_Day": 16, "Work_or_Study_Hours_Per_Day": 16}
 for col, limit in rules.items():
     bad = df[col] > limit
@@ -114,14 +109,14 @@ for col, limit in rules.items():
         df.loc[bad, col] = np.nan
         print(log[-1])
 
-# %% [markdown]
-# ## Step 7 – Missing values
-# - **Category columns:** fill with `"Unknown"` so the row still appears in counts and dashboards.
-# - **Number columns:** leave as missing (NaN). Filling scores with an average would invent answers people never gave;
+
+# Step 7 – Missing values
+# - Category columns:** fill with `"Unknown"` so the row still appears in counts and dashboards.
+# - Number columns:** leave as missing (NaN). Filling scores with an average would invent answers people never gave;
 #   each analysis simply skips the missing cells for that column.
 # - No row is dropped for missing data; the dataset is small (288 rows) and every row has a User_Type.
 
-# %%
+
 cat_cols = ["Gender", "Country", "Education_Level", "Profession", "AI_Tool", "AI_Purpose",
             "Tasks_Performed", "Would_Recommend"]
 for c in cat_cols:
@@ -130,10 +125,9 @@ for c in cat_cols:
 log.append("Filled missing text/category values with 'Unknown'; left missing numbers blank (not imputed)")
 print(df[num_cols].isna().sum())
 
-# %% [markdown]
-# ## Step 8 – New (derived) columns for analysis and the dashboard
+# Step 8 – New (derived) columns for analysis and the dashboard
 
-# %%
+
 def field(p):
     p = str(p).lower()
     groups = [
@@ -169,10 +163,10 @@ log.append("Added Field, Usage_Level, Age_Group, Paid_User, Recommend_Yes, Hours
 print(df["Field"].value_counts())
 print(df.groupby("Field")["Profession"].unique().apply(lambda x: list(x)[:4]).to_string())
 
-# %% [markdown]
-# ## Step 9 – Final checks and save
 
-# %%
+# Step 9 – Final check
+
+
 assert df.duplicated().sum() == 0
 assert df["AI_Usage_Hours_Per_Day"].max() <= 16
 assert set(df["User_Type"]) == {"Student", "Professional"}
