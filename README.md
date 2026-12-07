@@ -49,8 +49,9 @@
 **Limitations:** the data is self-reported (people may overestimate time saved), it is a one-time survey (correlation, not cause), and some groups are small (e.g. DeepSeek n = 9).
 
 ## Dashboard
-Tableau Public: LINK* when finished
+Built in Tableau. Workbook: visuals/AI Usage Dashboard.twbx
 
+![Dashboard](visuals/dashboard.png)
 ## How to reproduce
 ```bash
 pip install pandas numpy matplotlib scipy scikit-learn jupyter
