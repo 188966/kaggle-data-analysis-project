@@ -20,7 +20,7 @@
 | `notebooks/02_analysis.ipynb` | Summaries, plots, statistical tests, prediction model |
 | `DATA_DICTIONARY.md` | Every column: type, meaning, example, missing count, cleaning notes |
 | `visuals/` | Exported charts and dashboard screenshot |
-| `slides/` | Final briefing |
+
 
 
 ## Cleaning summary
